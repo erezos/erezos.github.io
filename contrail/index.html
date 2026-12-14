@@ -4,7 +4,7 @@
     <title>Contrail: Airport Puzzle | A relaxing plane puzzle with no timers</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contrail is a relaxing airport puzzle game for iPhone and iPad, coming to Android. Tap planes to send them off in order, park the rest, and every takeoff draws a line of a picture in the sky. No timers, no move limits, 300 pictures across 15 cities.">
+    <meta name="description" content="Contrail is a relaxing airport puzzle game for iPhone, iPad and Android. Tap planes to send them off in order, park the rest, and every takeoff draws a line of a picture in the sky. No timers, no move limits, 300 pictures across 15 cities.">
     <link rel="canonical" href="https://erezos.github.io/contrail/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Contrail">
@@ -27,7 +27,7 @@
       "applicationSubCategory": "Puzzle",
       "genre": ["Puzzle", "Logic", "Casual", "Sorting"],
       "gamePlatform": ["iOS", "iPadOS"],
-      "operatingSystem": "iOS, iPadOS",
+      "operatingSystem": "iOS, iPadOS, Android",
       "playMode": "SinglePlayer",
       "inLanguage": ["en", "de", "es", "fr", "pt", "id", "he"],
       "installUrl": "https://apps.apple.com/app/id6836382227",
@@ -52,7 +52,7 @@
         { "@type": "Question", "name": "Is Contrail free?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. Contrail is free to download and play." } },
         { "@type": "Question", "name": "Which devices does it run on?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Contrail runs on iPhone and iPad and is available on the App Store. The Android version is coming to Google Play." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Contrail runs on iPhone, iPad and Android phones. Get it free on the App Store or Google Play." } },
         { "@type": "Question", "name": "How much is there to play?",
           "acceptedAnswer": { "@type": "Answer", "text": "There are 300 boards across 15 cities, each with its own sky picture, plus Daily Departures: three new boards every day that are the same for every player." } },
         { "@type": "Question", "name": "Is it colorblind-friendly?",
@@ -152,7 +152,7 @@
 
     <section>
         <h2>What is Contrail?</h2>
-        <p>Contrail is a single-player logic puzzle game for iPhone and iPad, with Android on the way. Each board is a small airport: planes wait on the apron, and a departures board calls them by airline. You tap the plane that is called to send it to the runway, and park the planes that are in its way on stands. Stands fill up, so you have to think about which plane you will need next.</p>
+        <p>Contrail is a single-player logic puzzle game for iPhone, iPad and Android. Each board is a small airport: planes wait on the apron, and a departures board calls them by airline. You tap the plane that is called to send it to the runway, and park the planes that are in its way on stands. Stands fill up, so you have to think about which plane you will need next.</p>
         <p>Every takeoff leaves a contrail. Clear the board and the trails join into a glowing picture over the city: a lighthouse cottage in Porto, a hill tram in Lisbon, a puffin over Reykjavik, a paper crane over Kyoto.</p>
     </section>
 
@@ -183,7 +183,7 @@
         <details><summary>What kind of game is Contrail?</summary><p>Contrail is a single-player logic puzzle set at an airport. A departures board calls planes by airline. You tap the called plane to send it to the runway and park the planes that are in the way on stands. Every takeoff draws one line, and a cleared board shows a finished picture in the sky.</p></details>
         <details><summary>Is there a timer or a move limit?</summary><p>No. There are no timers and no move limits. You can think about a board for as long as you like.</p></details>
         <details><summary>Is Contrail free?</summary><p>Yes. Contrail is free to download and play.</p></details>
-        <details><summary>Which devices does it run on?</summary><p>Contrail runs on iPhone and iPad and is available on the App Store. The Android version is coming to Google Play.</p></details>
+        <details><summary>Which devices does it run on?</summary><p>Contrail runs on iPhone, iPad and Android phones. Get it free on the App Store or Google Play.</p></details>
         <details><summary>How much is there to play?</summary><p>There are 300 boards across 15 cities, each with its own sky picture, plus Daily Departures: three new boards every day that are the same for every player.</p></details>
         <details><summary>Is it colorblind-friendly?</summary><p>Yes. Contrail has colorblind patterns, a shape badge on every plane, a left-handed mode, larger text and a reduced-motion setting.</p></details>
         <details><summary>Which languages does it support?</summary><p>English, German, Spanish, French, Portuguese, Indonesian and Hebrew.</p></details>
@@ -197,10 +197,18 @@
 
 <script>
     (function () {
-        var PLAY_LIVE = false; // set true on the day the Play listing is public (also in /404.html)
+        var PLAY_LIVE = true; // the Play listing is public since 2026-12-11 (also in /404.html)
         if (PLAY_LIVE) {
             document.getElementById('play').style.display = 'inline-block';
             document.getElementById('play-soon').style.display = 'none';
+        }
+        // ?ch=tt|yt|ig (set by /404.html for /contrail/tt, /yt, /ig on a
+        // desktop): the Play badge carries the channel's install tag.
+        var CH = { tt: 'tiktok', yt: 'youtube', ig: 'instagram' };
+        var ch = new URLSearchParams(location.search).get('ch');
+        if (CH[ch]) {
+            document.getElementById('play').href += '&referrer=' + encodeURIComponent(
+                'utm_source=' + CH[ch] + '&utm_medium=social&utm_campaign=bio');
         }
         // ?to=d/2026-11-08 or ?to=c/27?s=6 (set by /404.html): offer the
         // app's own scheme, which the game parses like the web link.

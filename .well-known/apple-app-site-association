@@ -7,7 +7,8 @@
           { "/": "/contrail/d/*" },
           { "/": "/contrail/c/*" },
           { "/": "/contrail/daily/*" },
-          { "/": "/contrail/level/*" }
+          { "/": "/contrail/level/*" },
+          { "/": "/contrail/i/*" }
         ]
       }
     ]

@@ -6,17 +6,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
         // Contrail share links (/contrail/d/<date>, /contrail/c/<n>?s=<k>,
-        // /contrail/get) open the game when it is installed. Otherwise they
+        // /contrail/get, /contrail/i/<invite code>) open the game when it is
+        // installed. /contrail/tt, /yt and /ig are the channel bio links
+        // (TikTok, YouTube, Instagram), tagged so each store counts its
+        // installs per channel. Otherwise they
         // land here: an iPhone or iPad goes straight to the App Store, an
         // Android phone to Google Play once the game is public there
         // (PLAY_LIVE), and everything else to the Contrail page, carrying
         // the link so it can offer "Open in app".
         (function () {
             var IOS = 'https://apps.apple.com/app/id6836382227';
-            var PLAY_LIVE = false; // set true on the day the Play listing is public
+            var PLAY = 'https://play.google.com/store/apps/details?id=com.bffai.contrail';
+            var PLAY_LIVE = true; // the Play listing is public since 2026-12-11
+            // App Store Connect provider token (App Analytics > campaign link
+            // generator). Empty: the App Store opens without a campaign tag.
+            var APPLE_PT = '';
+            var CHANNELS = { tt: 'tiktok', yt: 'youtube', ig: 'instagram' };
             var p = location.pathname;
             if (p.indexOf('/contrail/') !== 0) return;
             var rest = p.slice('/contrail/'.length).replace(/\/+$/, '') + location.search;
+            var ua0 = navigator.userAgent || '';
+            var ios0 = /iPhone|iPad|iPod/.test(ua0) || (/Macintosh/.test(ua0) && navigator.maxTouchPoints > 1);
+            var android0 = /Android/i.test(ua0);
+            var ch = /^(tt|yt|ig)(\?|$)/.exec(rest);
+            if (ch) {
+                var src = CHANNELS[ch[1]];
+                var iosUrl = APPLE_PT
+                    ? 'https://apps.apple.com/app/apple-store/id6836382227?pt=' + APPLE_PT + '&ct=' + ch[1] + '&mt=8'
+                    : IOS;
+                var playUrl = PLAY + '&referrer=' + encodeURIComponent(
+                    'utm_source=' + src + '&utm_medium=social&utm_campaign=bio');
+                if (ios0) return location.replace(iosUrl);
+                if (android0) return location.replace(playUrl);
+                return location.replace('/contrail/?ch=' + ch[1]);
+            }
+            if (/^i\/[A-Za-z0-9_-]+/.test(rest)) {
+                // An invitation: the store when the game is not installed.
+                if (ios0) return location.replace(IOS);
+                if (android0) return location.replace(PLAY + '&referrer=' + encodeURIComponent(
+                    'utm_source=invite&utm_medium=link&utm_campaign=invite'));
+                return location.replace('/contrail/');
+            }
             var m = /^(c|level)\/[0-9]+(\?s=[0-9]+)?|^(d|daily)\/[0-9]{4}-[0-9]{2}-[0-9]{2}/.exec(rest);
             var target = m ? m[0] : '';
             var kind = !target ? 'album' : /^(c|level)/.test(target) ? 'challenge' : 'daily';
